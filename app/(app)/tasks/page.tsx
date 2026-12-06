@@ -1,11 +1,44 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { TaskCard } from "./task-card";
 import { AddTaskForm } from "./add-task-form";
-import { AREA_OPTIONS } from "@/lib/areas";
+import { AREA_OPTIONS, AREA_COLOR_VARS, AREA_ICONS } from "@/lib/areas";
 import type { Area, TaskStatus } from "@/app/generated/prisma/enums";
+
+function AreaFilterChip({
+  href,
+  label,
+  color,
+  icon: Icon,
+  active,
+}: {
+  href: string;
+  label: string;
+  color?: string;
+  icon?: (typeof AREA_ICONS)[Area];
+  active: boolean;
+}) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
+      style={
+        active
+          ? { backgroundColor: color ?? "var(--primary)", color: "var(--primary-foreground)" }
+          : {
+              backgroundColor: color
+                ? `color-mix(in oklch, ${color} 14%, transparent)`
+                : "var(--secondary)",
+              color: color ?? "var(--secondary-foreground)",
+            }
+      }
+    >
+      {Icon && <Icon className="size-3.5" />}
+      {label}
+    </Link>
+  );
+}
 
 const COLUMNS: { status: TaskStatus; label: string }[] = [
   { status: "BACKLOG", label: "Backlog" },
@@ -34,13 +67,16 @@ export default async function TasksPage({
       <h1 className="text-xl font-semibold">Tasks</h1>
 
       <div className="flex flex-wrap gap-2">
-        <Link href="/tasks">
-          <Badge variant={!area ? "default" : "secondary"}>Todas</Badge>
-        </Link>
+        <AreaFilterChip href="/tasks" label="Todas" active={!area} />
         {AREA_OPTIONS.map((option) => (
-          <Link key={option.value} href={`/tasks?area=${option.value}`}>
-            <Badge variant={area === option.value ? "default" : "secondary"}>{option.label}</Badge>
-          </Link>
+          <AreaFilterChip
+            key={option.value}
+            href={`/tasks?area=${option.value}`}
+            label={option.label}
+            color={AREA_COLOR_VARS[option.value]}
+            icon={AREA_ICONS[option.value]}
+            active={area === option.value}
+          />
         ))}
       </div>
 

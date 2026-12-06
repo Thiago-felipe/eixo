@@ -12,7 +12,8 @@ import {
 } from "@/components/ui/select";
 import { X } from "lucide-react";
 import { updateTaskStatus, deleteTask } from "./actions";
-import { AREA_LABELS } from "@/lib/areas";
+import { AREA_COLOR_VARS } from "@/lib/areas";
+import { AreaBadge } from "@/components/area-badge";
 import type { Area, TaskStatus } from "@/app/generated/prisma/enums";
 
 const STATUS_LABELS: Record<TaskStatus, string> = {
@@ -38,7 +39,7 @@ export function TaskCard({
   const [isPending, startTransition] = useTransition();
 
   return (
-    <Card>
+    <Card style={{ borderLeft: `3px solid ${AREA_COLOR_VARS[area]}` }}>
       <CardContent className="flex flex-col gap-2 p-3">
         <div className="flex items-start justify-between gap-2">
           <p className="text-sm font-medium">{title}</p>
@@ -53,7 +54,7 @@ export function TaskCard({
         </div>
         {description && <p className="text-xs text-muted-foreground">{description}</p>}
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs text-muted-foreground">{AREA_LABELS[area]}</span>
+          <AreaBadge area={area} />
           <Select
             value={status}
             onValueChange={(value) =>

@@ -37,10 +37,29 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
+    <div
+      className="flex min-h-screen items-center justify-center p-4"
+      style={{
+        background:
+          "radial-gradient(circle at 20% 20%, color-mix(in oklch, var(--area-health-sleep) 12%, transparent), transparent 55%), radial-gradient(circle at 80% 80%, color-mix(in oklch, var(--primary) 12%, transparent), transparent 55%)",
+      }}
+    >
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle>Eixo</CardTitle>
+          <div className="flex items-center gap-2.5">
+            <span
+              className="flex size-9 items-center justify-center rounded-xl text-base font-bold text-white"
+              style={{
+                background: "linear-gradient(135deg, var(--primary), var(--area-health-sleep))",
+              }}
+            >
+              E
+            </span>
+            <div>
+              <CardTitle>Eixo</CardTitle>
+              <p className="text-xs text-muted-foreground">Sistema operacional da vida</p>
+            </div>
+          </div>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">

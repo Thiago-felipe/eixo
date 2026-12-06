@@ -20,8 +20,8 @@ export function BottomNav() {
             key={href}
             href={href}
             className={cn(
-              "flex flex-1 flex-col items-center gap-1 py-2 text-xs",
-              active ? "text-foreground" : "text-muted-foreground"
+              "flex flex-1 flex-col items-center gap-1 py-2 text-xs font-medium transition-colors",
+              active ? "text-primary" : "text-muted-foreground"
             )}
           >
             <Icon className="size-5" />
@@ -45,8 +45,8 @@ export function TopNav() {
             key={href}
             href={href}
             className={cn(
-              "text-sm font-medium",
-              active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+              "text-sm font-medium transition-colors",
+              active ? "text-primary" : "text-muted-foreground hover:text-foreground"
             )}
           >
             {label}

@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { AREA_OPTIONS, AREA_LABELS } from "@/lib/areas";
+import { AreaDot } from "@/components/area-badge";
 import { createHabit } from "./actions";
 import type { Area } from "@/app/generated/prisma/enums";
 
@@ -38,11 +39,19 @@ export function AddHabitForm() {
       />
       <Select value={area} onValueChange={(value) => setArea(value as Area)}>
         <SelectTrigger className="w-40">
-          <SelectValue>{(value: Area) => AREA_LABELS[value]}</SelectValue>
+          <SelectValue>
+            {(value: Area) => (
+              <span className="flex items-center gap-1.5">
+                <AreaDot area={value} />
+                {AREA_LABELS[value]}
+              </span>
+            )}
+          </SelectValue>
         </SelectTrigger>
         <SelectContent>
           {AREA_OPTIONS.map((option) => (
             <SelectItem key={option.value} value={option.value}>
+              <AreaDot area={option.value} />
               {option.label}
             </SelectItem>
           ))}

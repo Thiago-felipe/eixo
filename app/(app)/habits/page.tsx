@@ -40,6 +40,7 @@ export default async function HabitsPage() {
                 key={habit.id}
                 habitId={habit.id}
                 name={habit.name}
+                area={habit.area}
                 streak={streak}
                 completedToday={completedToday}
               />

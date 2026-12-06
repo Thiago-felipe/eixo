@@ -6,15 +6,19 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { X } from "lucide-react";
 import { setHabitEntry, deactivateHabit } from "./actions";
+import { AreaDot } from "@/components/area-badge";
+import type { Area } from "@/app/generated/prisma/enums";
 
 export function HabitCheckItem({
   habitId,
   name,
+  area,
   streak,
   completedToday,
 }: {
   habitId: string;
   name: string;
+  area: Area;
   streak: number;
   completedToday: boolean;
 }) {
@@ -35,8 +39,16 @@ export function HabitCheckItem({
         onCheckedChange={(value) => handleToggle(value)}
         disabled={isPending}
       />
+      <AreaDot area={area} />
       <span className={`flex-1 text-sm ${checked ? "text-muted-foreground line-through" : ""}`}>{name}</span>
-      {streak > 0 && <Badge variant="secondary">🔥 {streak}</Badge>}
+      {streak > 0 && (
+        <Badge
+          variant="secondary"
+          style={{ backgroundColor: "color-mix(in oklch, var(--chart-5) 18%, transparent)", color: "var(--chart-5)" }}
+        >
+          🔥 {streak}
+        </Badge>
+      )}
       <Button
         variant="ghost"
         size="icon-sm"

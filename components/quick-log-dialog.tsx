@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Moon, Dumbbell, Utensils, Briefcase, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -16,9 +17,15 @@ import { upsertDailyLog } from "@/app/(app)/actions";
 
 type Kind = "sleep" | "exercise" | "nutrition" | "work";
 
+const KIND_META: Record<Kind, { label: string; icon: LucideIcon; color: string }> = {
+  sleep: { label: "Sono", icon: Moon, color: "var(--area-health-sleep)" },
+  exercise: { label: "Exercício", icon: Dumbbell, color: "var(--area-exercise)" },
+  nutrition: { label: "Alimentação", icon: Utensils, color: "var(--area-nutrition)" },
+  work: { label: "Trabalho", icon: Briefcase, color: "var(--area-work)" },
+};
+
 interface QuickLogDialogProps {
   kind: Kind;
-  triggerLabel: string;
   current?: {
     sleepHours?: number | null;
     sleepQuality?: number | null;
@@ -38,9 +45,10 @@ const TITLES: Record<Kind, string> = {
   work: "Trabalho x vida pessoal",
 };
 
-export function QuickLogDialog({ kind, triggerLabel, current }: QuickLogDialogProps) {
+export function QuickLogDialog({ kind, current }: QuickLogDialogProps) {
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+  const { label, icon: Icon, color } = KIND_META[kind];
 
   const [sleepHours, setSleepHours] = useState(current?.sleepHours?.toString() ?? "");
   const [sleepQuality, setSleepQuality] = useState(current?.sleepQuality?.toString() ?? "");
@@ -84,13 +92,22 @@ export function QuickLogDialog({ kind, triggerLabel, current }: QuickLogDialogPr
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
-        render={<Button variant="outline" className="h-auto flex-1 flex-col gap-1 py-4" />}
+        render={<Button variant="outline" className="h-auto flex-1 flex-col gap-2 py-4" />}
       >
-        {triggerLabel}
+        <span
+          className="flex size-9 items-center justify-center rounded-full"
+          style={{ backgroundColor: `color-mix(in oklch, ${color} 18%, transparent)`, color }}
+        >
+          <Icon className="size-4.5" />
+        </span>
+        <span className="text-xs font-medium">{label}</span>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{TITLES[kind]}</DialogTitle>
+          <DialogTitle className="flex items-center gap-2">
+            <Icon className="size-4" style={{ color }} />
+            {TITLES[kind]}
+          </DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           {kind === "sleep" && (
