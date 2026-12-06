@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Area {
+  HEALTH_SLEEP
+  EXERCISE
+  NUTRITION
+  WORK
+  CAREER
+  SOCIAL
+  STUDY
+}
+
+enum HabitFrequency {
+  DAILY
+  WEEKLY
+}
+
+enum TaskStatus {
+  BACKLOG
+  TODO
+  IN_PROGRESS
+  DONE
+}
+
+model DailyLog {
+  id               String   @id @default(cuid())
+  date             DateTime @unique @db.Date
+
+  sleepHours       Float?
+  sleepQuality     Int?
+
+  exerciseType     String?
+  exerciseMinutes  Int?
+
+  mealsLoggedCount Int?
+  nutritionNotes   String?
+
+  workHours        Float?
+  personalHours    Float?
+
+  mood             Int?
+  notes            String?
+
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Habit {
+  id            String         @id @default(cuid())
+  name          String
+  area          Area
+  frequency     HabitFrequency @default(DAILY)
+  targetPerWeek Int?
+  active        Boolean        @default(true)
+  createdAt     DateTime       @default(now())
+
+  entries       HabitEntry[]
+}
+
+model HabitEntry {
+  id        String   @id @default(cuid())
+  habitId   String
+  habit     Habit    @relation(fields: [habitId], references: [id], onDelete: Cascade)
+  date      DateTime @db.Date
+  completed Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@unique([habitId, date])
+}
+
+model Task {
+  id          String     @id @default(cuid())
+  title       String
+  description String?
+  area        Area
+  status      TaskStatus @default(TODO)
+  dueDate     DateTime?  @db.Date
+  sortOrder   Int        @default(0)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model WeeklyReview {
+  id                 String   @id @default(cuid())
+  weekStartDate      DateTime @unique @db.Date
+  overallRating      Int?
+  wins               String?
+  challenges         String?
+  nextWeekIntentions String?
+  areaNotes          Json?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
